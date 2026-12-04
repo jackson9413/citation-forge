@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>citation-forge - reference list and citation integrity workbench</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>citation-forge</h1>
+    <p class="tag">Paste a reference list. Get the style errors, the broken citations and a clean rebuild.</p>
+  </div>
+  <div class="headmeta" id="headMeta"></div>
+</header>
+
+<main>
+  <section class="panel input">
+    <div class="row">
+      <label>Citation style<select id="style"></select></label>
+      <label>Review profile<select id="profile"></select></label>
+      <label>Document type<select id="docType"></select></label>
+    </div>
+
+    <div class="row">
+      <span class="lbl">Built in samples</span>
+      <div class="chips" id="sampleButtons"></div>
+    </div>
+
+    <label class="block">Brief
+      <textarea id="brief" spellcheck="false" placeholder="[Meta]
+Style: apa7
+
+[In-text]
+(Smith, 2024)
+
+[References]
+Smith, J. (2024). Title of the work. Journal Name, 12(3), 45-67. https://doi.org/10.1234/xyz"></textarea>
+    </label>
+
+    <div class="actions">
+      <button id="reviewBtn" class="primary">Review reference list</button>
+      <button id="saveBtn">Save run</button>
+      <button id="clearBtn">Clear</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <details class="howto">
+      <summary>How the brief works</summary>
+      <p>Paste three blocks. <b>[Meta]</b> holds Style, Doc type and Expected references (all optional, they can also be set with the dropdowns). <b>[In-text]</b> holds the citations from your paper so the list can be checked in both directions. <b>[References]</b> holds the bibliography itself, one entry per line. Everything runs locally in your browser and on this machine.</p>
+    </details>
+  </section>
+
+  <section class="panel output" id="output">
+    <div class="empty" id="emptyState">
+      <h2>Nothing reviewed yet</h2>
+      <p>Paste a reference list on the left, pick a style and hit Review. You get a 0-100 score across five axes, every finding with the exact evidence that triggered it, a prioritised fix plan and a reformatted bibliography.</p>
+    </div>
+    <div id="results" class="hidden"></div>
+  </section>
+</main>
+
+<section class="panel runs">
+  <div class="runshead">
+    <h2>Saved runs</h2>
+    <button id="refreshRuns" class="ghost">Refresh</button>
+  </div>
+  <div id="runList" class="runlist"></div>
+</section>
+
+<footer>
+  citation-forge runs entirely on your machine. No API keys, no network calls, no LLM.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
